@@ -1,0 +1,109 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: books_crawler_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: books_crawler
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    networks:
+      - books_network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API Service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: books_crawler_api
+    restart: unless-stopped
+    command: python -m api.main
+    ports:
+      - "8000:8000"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017
+      DATABASE_NAME: books_crawler
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      LOG_LEVEL: INFO
+      ENVIRONMENT: production
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - books_network
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+
+  # Crawler Service (can be run manually)
+  crawler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: books_crawler_crawler
+    command: python -m crawler.scraper
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017
+      DATABASE_NAME: books_crawler
+      CRAWLER_CONCURRENT_REQUESTS: 20
+      CRAWLER_REQUEST_DELAY: 0.1
+      LOG_LEVEL: INFO
+      ENVIRONMENT: production
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - books_network
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    profiles:
+      - manual  # Only runs when explicitly specified
+
+  # Scheduler Service
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: books_crawler_scheduler
+    restart: unless-stopped
+    command: python -m scheduler.job_manager
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017
+      DATABASE_NAME: books_crawler
+      CRAWLER_CONCURRENT_REQUESTS: 20
+      CRAWLER_REQUEST_DELAY: 0.1
+      SCHEDULER_ENABLED: "true"
+      SCHEDULER_CRON: "0 2 * * *"  # 2 AM daily
+      LOG_LEVEL: INFO
+      ENVIRONMENT: production
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - books_network
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+
+networks:
+  books_network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+    driver: local
+  mongodb_config:
+    driver: local

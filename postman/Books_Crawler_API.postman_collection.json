@@ -1,0 +1,988 @@
+{
+	"info": {
+		"_postman_id": "abc12345-6789-0def-ghij-klmnopqrstuv",
+		"name": "Books Crawler API",
+		"description": "Complete API collection for testing the Books Web Crawler API.\n\nAll endpoints require API key authentication via X-API-Key header.\n\n**Base URL:** http://localhost:8000\n\n**API Keys:**\n- dev-key-123\n- prod-key-456\n- test-key-789",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health & Info",
+			"item": [
+				{
+					"name": "Root - API Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Get API information and available endpoints. No authentication required."
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check API and database health. No authentication required."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for checking API status and information."
+		},
+		{
+			"name": "Books",
+			"item": [
+				{
+					"name": "Get All Books (Basic)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number (default: 1)"
+								},
+								{
+									"key": "limit",
+									"value": "20",
+									"description": "Items per page (max: 100)"
+								}
+							]
+						},
+						"description": "Get all books with basic pagination."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Books by Category",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?category=Fiction&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "Fiction",
+									"description": "Filter by category"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get books filtered by category (e.g., Fiction, Poetry, Mystery)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Books by Price Range",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?min_price=10&max_price=30&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "min_price",
+									"value": "10",
+									"description": "Minimum price"
+								},
+								{
+									"key": "max_price",
+									"value": "30",
+									"description": "Maximum price"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get books within a price range."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Books by Rating",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?rating=5&sort_by=rating&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "rating",
+									"value": "5",
+									"description": "Filter by rating (1-5)"
+								},
+								{
+									"key": "sort_by",
+									"value": "rating",
+									"description": "Sort by: rating, price, price_desc, reviews"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get books filtered by rating (1-5 stars)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Books - Advanced Filters",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?category=Mystery&min_price=15&max_price=50&rating=4&sort_by=price&page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "Mystery"
+								},
+								{
+									"key": "min_price",
+									"value": "15"
+								},
+								{
+									"key": "max_price",
+									"value": "50"
+								},
+								{
+									"key": "rating",
+									"value": "4"
+								},
+								{
+									"key": "sort_by",
+									"value": "price"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get books with multiple filters applied: category, price range, rating, and sorting."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Books Sorted by Price (Ascending)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?sort_by=price&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "sort_by",
+									"value": "price"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get books sorted by price in ascending order."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Books Sorted by Price (Descending)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?sort_by=price_desc&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "sort_by",
+									"value": "price_desc"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get books sorted by price in descending order."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Books Sorted by Reviews",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?sort_by=reviews&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "sort_by",
+									"value": "reviews"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get books sorted by number of reviews (descending)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Book by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books/1000",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books",
+								"1000"
+							]
+						},
+						"description": "Get full details of a specific book by its ID (including raw HTML)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Categories List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books/categories/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books",
+								"categories",
+								"list"
+							]
+						},
+						"description": "Get list of all available book categories."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for querying book data with various filters and sorting options."
+		},
+		{
+			"name": "Changes",
+			"item": [
+				{
+					"name": "Get All Changes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/changes?page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"changes"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get all recent changes with pagination."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Changes by Type - New Books",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/changes?change_type=new_book&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"changes"
+							],
+							"query": [
+								{
+									"key": "change_type",
+									"value": "new_book"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get changes filtered by type: new_book"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Changes by Type - Price Changes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/changes?change_type=price_change&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"changes"
+							],
+							"query": [
+								{
+									"key": "change_type",
+									"value": "price_change"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get changes filtered by type: price_change"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Changes by Type - Availability",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/changes?change_type=availability_change&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"changes"
+							],
+							"query": [
+								{
+									"key": "change_type",
+									"value": "availability_change"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get changes filtered by type: availability_change"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Changes by Type - Rating Changes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/changes?change_type=rating_change&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"changes"
+							],
+							"query": [
+								{
+									"key": "change_type",
+									"value": "rating_change"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get changes filtered by type: rating_change"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Changes by Date Range",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/changes?start_date=2025-11-01T00:00:00&end_date=2025-11-05T23:59:59&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"changes"
+							],
+							"query": [
+								{
+									"key": "start_date",
+									"value": "2025-11-01T00:00:00",
+									"description": "ISO format datetime"
+								},
+								{
+									"key": "end_date",
+									"value": "2025-11-05T23:59:59",
+									"description": "ISO format datetime"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get changes within a specific date range."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Changes Summary (24 hours)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/changes/summary?hours=24",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"changes",
+								"summary"
+							],
+							"query": [
+								{
+									"key": "hours",
+									"value": "24",
+									"description": "Hours to look back (max 168 = 7 days)"
+								}
+							]
+						},
+						"description": "Get aggregated summary of changes for last 24 hours."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Changes Summary (7 days)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/changes/summary?hours=168",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"changes",
+								"summary"
+							],
+							"query": [
+								{
+									"key": "hours",
+									"value": "168",
+									"description": "168 hours = 7 days"
+								}
+							]
+						},
+						"description": "Get aggregated summary of changes for last 7 days."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Book Change History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/changes/book/1000?page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"changes",
+								"book",
+								"1000"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get all changes detected for a specific book by its ID."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for querying change logs and tracking book updates."
+		},
+		{
+			"name": "Authentication Tests",
+			"item": [
+				{
+					"name": "No API Key (Should Fail)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/books",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							]
+						},
+						"description": "Test request without API key. Should return 401 Unauthorized."
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid API Key (Should Fail)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "invalid-key-12345",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							]
+						},
+						"description": "Test request with invalid API key. Should return 401 Unauthorized."
+					},
+					"response": []
+				},
+				{
+					"name": "Valid API Key (Should Succeed)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							]
+						},
+						"description": "Test request with valid API key. Should return 200 OK."
+					},
+					"response": []
+				}
+			],
+			"description": "Test authentication with valid and invalid API keys."
+		},
+		{
+			"name": "Edge Cases & Error Handling",
+			"item": [
+				{
+					"name": "Invalid Book ID (404)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books",
+								"999999"
+							]
+						},
+						"description": "Test with non-existent book ID. Should return 404 Not Found."
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Query Parameters",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?rating=10&sort_by=invalid",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "rating",
+									"value": "10",
+									"description": "Invalid rating (should be 1-5)"
+								},
+								{
+									"key": "sort_by",
+									"value": "invalid",
+									"description": "Invalid sort field"
+								}
+							]
+						},
+						"description": "Test with invalid query parameters. Should return 422 Validation Error."
+					},
+					"response": []
+				},
+				{
+					"name": "Pagination - Page 0 (Should Fail)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?page=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								}
+							]
+						},
+						"description": "Test with invalid page number (0). Should return validation error."
+					},
+					"response": []
+				},
+				{
+					"name": "Limit Over Max (Should Fail)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?limit=200",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "200",
+									"description": "Exceeds max limit of 100"
+								}
+							]
+						},
+						"description": "Test with limit exceeding maximum (100). Should return validation error."
+					},
+					"response": []
+				}
+			],
+			"description": "Test error handling and edge cases."
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "api_key",
+			"value": "dev-key-123",
+			"type": "string"
+		}
+	]
+}
